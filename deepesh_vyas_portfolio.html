@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deepesh Vyas — Data Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg-primary: #0d0d0d; --bg-secondary: #141414; --bg-card: #1a1a1a; --bg-card-hover: #202020;
+    --border: rgba(255,255,255,0.08); --border-hover: rgba(255,255,255,0.16);
+    --accent: #c8c8c8; --accent-bright: #ffffff;
+    --text-primary: #f0f0f0; --text-secondary: #888; --text-muted: #555;
+    --pill-bg: #242424; --pill-text: #b0b0b0;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--bg-primary); color: var(--text-primary); line-height: 1.6; font-size: 15px; }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(13,13,13,0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%; height: 60px;
+  }
+  .nav-brand { font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600; color: var(--accent-bright); letter-spacing: -0.3px; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 13px; letter-spacing: 0.5px; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent-bright); }
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+    padding: 120px 5% 80px; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -200px; right: -100px;
+    width: 600px; height: 600px;
+    background: radial-gradient(ellipse, rgba(80,80,80,0.07) 0%, transparent 70%); pointer-events: none;
+  }
+  .hero-eyebrow { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+  .hero-eyebrow::before { content: ''; display: block; width: 30px; height: 1px; background: var(--text-muted); }
+  .hero-name { font-family: 'Space Grotesk', sans-serif; font-size: clamp(52px, 8vw, 96px); font-weight: 700; line-height: 0.95; letter-spacing: -3px; color: var(--accent-bright); margin-bottom: 8px; }
+  .hero-role { font-family: 'Space Grotesk', sans-serif; font-size: clamp(28px, 4vw, 48px); font-weight: 400; color: var(--text-secondary); letter-spacing: -1px; margin-bottom: 32px; }
+  .hero-desc { max-width: 520px; color: var(--text-secondary); font-size: 15px; line-height: 1.8; margin-bottom: 44px; }
+  .hero-links { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 6px; font-size: 13px; font-weight: 500; text-decoration: none; transition: all 0.2s; cursor: pointer; letter-spacing: 0.3px; }
+  .btn-primary { background: var(--accent-bright); color: #0d0d0d; border: 1px solid var(--accent-bright); }
+  .btn-primary:hover { background: #e0e0e0; }
+  .btn-ghost { background: transparent; color: var(--text-secondary); border: 1px solid var(--border); }
+  .btn-ghost:hover { border-color: var(--border-hover); color: var(--accent-bright); }
+  .hero-stat-row { display: flex; gap: 40px; margin-top: 60px; border-top: 1px solid var(--border); padding-top: 36px; }
+  .hero-stat-num { font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700; color: var(--accent-bright); }
+  .hero-stat-label { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  section { padding: 90px 5%; }
+  .section-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 48px; display: flex; align-items: center; gap: 12px; }
+  .section-label::after { content: ''; flex: 1; max-width: 60px; height: 1px; background: var(--border); }
+  .exp-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 28px 32px; margin-bottom: 12px; transition: border-color 0.2s, background 0.2s; position: relative; overflow: hidden; }
+  .exp-card:hover { border-color: var(--border-hover); background: var(--bg-card-hover); }
+  .exp-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--text-muted); border-radius: 3px 0 0 3px; transition: background 0.2s; }
+  .exp-card:hover::before { background: var(--accent-bright); }
+  .exp-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; flex-wrap: wrap; gap: 8px; }
+  .exp-role { font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600; color: var(--accent-bright); }
+  .exp-date { font-size: 12px; color: var(--text-muted); letter-spacing: 0.5px; background: var(--pill-bg); padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
+  .exp-company { font-size: 14px; color: var(--text-secondary); margin-bottom: 18px; }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li { font-size: 14px; color: var(--text-secondary); padding: 5px 0; display: flex; gap: 10px; line-height: 1.6; }
+  .exp-bullets li::before { content: '→'; color: var(--text-muted); flex-shrink: 0; margin-top: 1px; }
+  .skills-wrapper { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .skill-group { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 20px 22px; transition: border-color 0.2s; }
+  .skill-group:hover { border-color: var(--border-hover); }
+  .skill-group-label { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 14px; }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill { font-size: 12px; background: var(--pill-bg); color: var(--pill-text); padding: 4px 10px; border-radius: 20px; border: 1px solid var(--border); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .project-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 26px 28px; transition: border-color 0.2s, background 0.2s; display: flex; flex-direction: column; gap: 14px; }
+  .project-card:hover { border-color: var(--border-hover); background: var(--bg-card-hover); }
+  .project-icon { width: 40px; height: 40px; border-radius: 8px; background: var(--pill-bg); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .project-title { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; color: var(--accent-bright); }
+  .project-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.7; flex: 1; }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .stack-tag { font-size: 11px; background: transparent; color: var(--text-muted); padding: 3px 8px; border-radius: 4px; border: 1px solid var(--border); letter-spacing: 0.3px; }
+  .pub-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 28px 32px; display: flex; gap: 20px; align-items: flex-start; }
+  .pub-icon { font-size: 28px; line-height: 1; flex-shrink: 0; margin-top: 2px; }
+  .pub-title { font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600; color: var(--accent-bright); margin-bottom: 4px; }
+  .pub-venue { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; letter-spacing: 0.5px; }
+  .pub-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.7; }
+  .certs-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .cert-badge { background: var(--bg-card); border: 1px solid var(--border); color: var(--pill-text); font-size: 13px; font-weight: 500; padding: 10px 18px; border-radius: 8px; transition: border-color 0.2s; }
+  .cert-badge:hover { border-color: var(--border-hover); color: var(--accent-bright); }
+  .contact-section { background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .contact-inner { max-width: 600px; }
+  .contact-heading { font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 5vw, 52px); font-weight: 700; letter-spacing: -1.5px; color: var(--accent-bright); line-height: 1.1; margin-bottom: 16px; }
+  .contact-sub { color: var(--text-secondary); font-size: 15px; margin-bottom: 36px; }
+  .contact-links { display: flex; gap: 12px; flex-wrap: wrap; }
+  footer { padding: 28px 5%; text-align: center; font-size: 12px; color: var(--text-muted); border-top: 1px solid var(--border); }
+  .fade-in { opacity: 0; transform: translateY(18px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+  @media (max-width: 600px) {
+    .hero-stat-row { flex-direction: column; gap: 20px; }
+    nav .nav-links { gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">DV</span>
+  <ul class="nav-links">
+    <li><a href="#experience">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-eyebrow">Available for opportunities</div>
+  <h1 class="hero-name">Deepesh<br>Vyas</h1>
+  <p class="hero-role">Data Analyst</p>
+  <p class="hero-desc">
+    Turning raw enterprise data into clarity. Experienced in BI dashboards, automated ETL pipelines, and SQL-driven insights — from Bajaj Finance to published NLP research.
+  </p>
+  <div class="hero-links">
+    <a class="btn btn-primary" href="mailto:thedeepeshvyas@gmail.com">Get in touch →</a>
+    <a class="btn btn-ghost" href="https://linkedin.com/in/deepesh-vyas-511b2b249" target="_blank">LinkedIn</a>
+    <a class="btn btn-ghost" href="https://github.com/Deep03FB" target="_blank">GitHub</a>
+  </div>
+  <div class="hero-stat-row">
+    <div><div class="hero-stat-num">30%</div><div class="hero-stat-label">Reporting effort reduced</div></div>
+    <div><div class="hero-stat-num">5+</div><div class="hero-stat-label">Power BI dashboards built</div></div>
+    <div><div class="hero-stat-num">99%</div><div class="hero-stat-label">ETL data accuracy</div></div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-label">Experience</div>
+  <div class="exp-card fade-in">
+    <div class="exp-top">
+      <div class="exp-role">Business Intelligence Intern</div>
+      <div class="exp-date">Jan 2025 – Apr 2025</div>
+    </div>
+    <div class="exp-company">Bajaj Finance (Part of Bajaj Finserv) · Pune, India</div>
+    <ul class="exp-bullets">
+      <li>Processed millions of enterprise records to automate weekly stakeholder reporting, cutting manual effort by 30%.</li>
+      <li>Built 5+ interactive Power BI dashboards with advanced DAX measures for real-time KPI tracking.</li>
+      <li>Optimized ETL pipelines in Azure Databricks, maintaining 99% data accuracy across reporting modules.</li>
+      <li>Collaborated with data engineers via Azure DevOps for sprint-based workflow and documentation delivery.</li>
+    </ul>
+  </div>
+  <div class="exp-card fade-in">
+    <div class="exp-top">
+      <div class="exp-role">Data Analyst Apprentice</div>
+      <div class="exp-date">Jun 2024 – Aug 2024</div>
+    </div>
+    <div class="exp-company">Wipro · TalentNext Program</div>
+    <ul class="exp-bullets">
+      <li>Used advanced SQL — window functions, CTEs, and complex joins — to extract insights from relational databases.</li>
+      <li>Maintained data integrity through rigorous validation and normalization procedures.</li>
+      <li>Designed relational models to simplify complex data structures for business stakeholders.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="skills" style="background: var(--bg-secondary);">
+  <div class="section-label">Technical Skills</div>
+  <div class="skills-wrapper">
+    <div class="skill-group fade-in"><div class="skill-group-label">Core Analytics</div><div class="skill-pills"><span class="pill">Data Cleaning</span><span class="pill">EDA</span><span class="pill">Statistical Modeling</span><span class="pill">Trend Analysis</span></div></div>
+    <div class="skill-group fade-in"><div class="skill-group-label">Languages</div><div class="skill-pills"><span class="pill">SQL</span><span class="pill">Python</span><span class="pill">Pandas</span><span class="pill">NumPy</span></div></div>
+    <div class="skill-group fade-in"><div class="skill-group-label">Visualization</div><div class="skill-pills"><span class="pill">Power BI</span><span class="pill">DAX</span><span class="pill">Power Query</span><span class="pill">Excel Dashboards</span></div></div>
+    <div class="skill-group fade-in"><div class="skill-group-label">Databases & Cloud</div><div class="skill-pills"><span class="pill">MySQL</span><span class="pill">PostgreSQL</span><span class="pill">Azure Databricks</span><span class="pill">Azure DevOps</span></div></div>
+    <div class="skill-group fade-in"><div class="skill-group-label">Data Engineering</div><div class="skill-pills"><span class="pill">ETL Pipelines</span><span class="pill">Data Validation</span><span class="pill">Data Warehousing</span></div></div>
+    <div class="skill-group fade-in"><div class="skill-group-label">BI & Reporting</div><div class="skill-pills"><span class="pill">KPI Development</span><span class="pill">Stakeholder Reports</span><span class="pill">Business Reporting</span></div></div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-label">Key Projects</div>
+  <div class="projects-grid">
+    <div class="project-card fade-in">
+      <div class="project-icon">📊</div>
+      <div class="project-title">Real Time Offers — Bajaj Finance</div>
+      <div class="project-desc">Developed KPI-driven dashboards and optimized ETL workflows on large-scale enterprise datasets to support real-time offer analytics, stakeholder reporting, and UAT validation.</div>
+      <div class="project-stack"><span class="stack-tag">SQL</span><span class="stack-tag">Power BI</span><span class="stack-tag">Azure Databricks</span></div>
+    </div>
+    <div class="project-card fade-in">
+      <div class="project-icon">🎬</div>
+      <div class="project-title">Netflix Funnel Analysis</div>
+      <div class="project-desc">Analyzed user conversion funnel and built dashboards to identify drop-off stages, retention trends, and engagement behavior across the platform.</div>
+      <div class="project-stack"><span class="stack-tag">SQL</span><span class="stack-tag">Power BI</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="background: var(--bg-secondary); padding-top: 60px; padding-bottom: 60px;">
+  <div class="section-label">Publication</div>
+  <div class="pub-card fade-in">
+    <div class="pub-icon">📄</div>
+    <div>
+      <div class="pub-title">NLP Chatbot for Local Civic Queries</div>
+      <div class="pub-venue">AIDE-2025 International Conference</div>
+      <div class="pub-desc">Published research on using Natural Language Processing and Python to automate civic response systems, improving accessibility and reducing response time for local government queries.</div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top: 60px; padding-bottom: 60px;">
+  <div class="section-label">Certifications</div>
+  <div class="certs-row">
+    <div class="cert-badge">Google Data Analytics Professional</div>
+    <div class="cert-badge">DP-900 · Azure Data Fundamentals</div>
+    <div class="cert-badge">PL-300 · Power BI Data Analyst</div>
+    <div class="cert-badge">NPTEL IoT</div>
+  </div>
+</section>
+
+<section id="contact" class="contact-section">
+  <div class="contact-inner">
+    <div class="section-label">Contact</div>
+    <h2 class="contact-heading">Let's build something with data.</h2>
+    <p class="contact-sub">Open to data analyst roles, BI projects, and internship opportunities.</p>
+    <div class="contact-links">
+      <a class="btn btn-primary" href="mailto:thedeepeshvyas@gmail.com">thedeepeshvyas@gmail.com →</a>
+      <a class="btn btn-ghost" href="tel:9872038577">+91 98720 38577</a>
+    </div>
+  </div>
+</section>
+
+<footer>Deepesh Vyas · B.E. Computer Science, Chandigarh University · Built with intent.</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
